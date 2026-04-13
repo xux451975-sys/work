@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北战 vs 南征 - 团队竞赛展示</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部标题和月份选择 -->
+        <header>
+            <h1>🐺 北战 vs 南征 - 团队竞赛展示</h1>
+            <div class="header-controls">
+                <select id="monthSelect" onchange="changeMonth()">
+                    <option value="2026-04">2026年4月</option>
+                    <option value="2026-05">2026年5月</option>
+                    <option value="2026-06">2026年6月</option>
+                </select>
+                <button onclick="refreshData()" class="btn-refresh">🔄 刷新数据</button>
+            </div>
+        </header>
+
+        <!-- 冠军区 -->
+        <section class="champion-section">
+            <div class="champion-container">
+                <div id="championDisplay" class="champion-display">
+                    <div class="champion-placeholder">加载中...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ���展示区 -->
+        <main class="main-content">
+            <!-- 南征队（左侧） -->
+            <section class="team-section team-south">
+                <div class="team-header south-color">
+                    <h2>🗺️ 南征队</h2>
+                    <div class="team-score">
+                        <span id="southScore">0</span>
+                        <span class="score-label">总积分</span>
+                    </div>
+                </div>
+                <div class="team-members" id="southMembers">
+                    <div class="loading">加载队员中...</div>
+                </div>
+            </section>
+
+            <!-- 中间装饰线 -->
+            <div class="divider-line"></div>
+
+            <!-- 北战队（右侧） -->
+            <section class="team-section team-north">
+                <div class="team-header north-color">
+                    <h2>⚔️ 北战队</h2>
+                    <div class="team-score">
+                        <span id="northScore">0</span>
+                        <span class="score-label">总积分</span>
+                    </div>
+                </div>
+                <div class="team-members" id="northMembers">
+                    <div class="loading">加载队员中...</div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer>
+            <p>🎖️ 三大指标说明：业务目标 | 策略目标 | 财务目标</p>
+            <p>更新于：<span id="updateTime">--</span></p>
+        </footer>
+    </div>
+
+    <!-- 加载动画 -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>正在加载数据...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
